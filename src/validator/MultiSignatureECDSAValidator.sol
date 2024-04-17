@@ -77,8 +77,8 @@ contract MultiSignatureECDSAValidator is IValidator, IHook {
             return SIG_VALIDATION_SUCCESS_UINT;
         }
         bytes32 ethRoot = ECDSA.toEthSignedMessageHash(merkleRoot);
-        address recovered = ECDSA.recover(ethRoot, ecdsaSig);
-        if (owner != recovered) {
+        address merkleRecovered = ECDSA.recover(ethRoot, ecdsaSig);
+        if (owner != merkleRecovered) {
             return SIG_VALIDATION_FAILED_UINT;
         }
         return SIG_VALIDATION_SUCCESS_UINT;
@@ -112,8 +112,8 @@ contract MultiSignatureECDSAValidator is IValidator, IHook {
             return ERC1271_MAGICVALUE;
         }
         bytes32 ethRoot = ECDSA.toEthSignedMessageHash(merkleRoot);
-        address recovered = ECDSA.recover(ethRoot, ecdsaSig);
-        if (owner != recovered) {
+        address merkleRecovered = ECDSA.recover(ethRoot, ecdsaSig);
+        if (owner != merkleRecovered) {
             return ERC1271_INVALID;
         }
         return ERC1271_MAGICVALUE;
